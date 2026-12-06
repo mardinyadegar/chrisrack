@@ -472,3 +472,111 @@ footer.site-footer {
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .cta-band .container { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------- Partner product specs (tabbed) ---------- */
+.spec-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.spec-tabs [role="tab"] {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-align: left;
+  padding: 18px 18px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.spec-tabs [role="tab"]:hover { border-color: var(--ink); }
+.spec-tabs [role="tab"][aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  border-bottom-color: var(--amber);
+}
+.spec-tabs [role="tab"]:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.spec-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.spec-panel[hidden] { display: none; }
+.spec-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  border-right: 1px solid var(--line);
+  background: #fff;
+}
+.spec-visual img { max-height: 480px; width: auto; object-fit: contain; }
+.spec-visual span {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.spec-visual:hover span { color: var(--amber); }
+.spec-info { padding: 40px 36px; }
+.spec-info h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.spec-info > p { color: var(--text-muted); font-size: 0.95rem; }
+.spec-info .card-link {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--amber);
+  display: inline-block;
+  margin-top: 22px;
+  border-bottom: 1px solid var(--amber);
+}
+table.spec-table.kv { margin-top: 8px; }
+table.spec-table.kv caption {
+  text-align: left;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--amber);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+table.spec-table.kv th {
+  font-family: var(--body);
+  text-transform: none;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  font-weight: 400;
+  border-bottom: 1px solid var(--line);
+  padding-left: 0;
+}
+table.spec-table.kv td { font-weight: 600; padding-right: 0; }
+.spec-note { font-size: 0.78rem !important; margin-top: 14px; }
+/* Lime accent is too light for small text on white: keep it for rules, use navy for text */
+#rakworx .eyebrow,
+.spec-info .card-link,
+table.spec-table.kv caption { color: var(--ink); }
+.spec-info .card-link { border-bottom: 2px solid var(--amber); }
+.spec-info .card-link:hover { color: var(--ink-soft); background: rgba(102,255,0,0.18); }
+.spec-visual:hover span { color: var(--ink); }
+@media (max-width: 980px) {
+  .spec-tabs { grid-template-columns: repeat(2, 1fr); }
+  .spec-panel { grid-template-columns: 1fr; }
+  .spec-visual { border-right: none; border-bottom: 1px solid var(--line); }
+  .spec-visual img { max-height: 340px; }
+  .spec-info { padding: 30px 24px; }
+}
