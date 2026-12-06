@@ -1,0 +1,36 @@
+#!/bin/sh
+# Runs the site test suite against the *staged* snapshot, so what gets
+# committed is what gets tested (not unstaged edits in the working tree).
+# Bypass in an emergency with: git commit --no-verify
+
+repo_root=$(git rev-parse --show-toplevel) || exit 1
+cd "$repo_root" || exit 1
+
+# Pick a Python whose standard library actually imports (the macOS Command Line
+# Tools python3 can be broken, so verify rather than assume).
+PYTHON=
+for candidate in python3 python3.13 python3.12 python3.11 python3.10 python3.9 /usr/local/bin/python3 /opt/homebrew/bin/python3; do
+  if command -v "$candidate" >/dev/null 2>&1 &&
+     "$candidate" -c 'import unittest, http.server, weakref' >/dev/null 2>&1; then
+    PYTHON=$candidate
+    break
+  fi
+done
+if [ -z "$PYTHON" ]; then
+  echo "pre-commit: no working python3 found; cannot run site tests." >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d "${TMPDIR:-/tmp}/site-precommit.XXXXXX") || exit 1
+trap 'rm -rf "$tmp"' EXIT INT TERM
+
+git checkout-index -a --prefix="$tmp/" || exit 1
+
+echo "pre-commit: running site tests on staged files..."
+if SITE_ROOT="$tmp" "$PYTHON" -m unittest discover -s "$repo_root/tests" -t "$repo_root/tests" 2>&1; then
+  echo "pre-commit: site tests passed."
+else
+  echo >&2
+  echo "pre-commit: site tests FAILED - commit aborted. Fix the problems above, or bypass with 'git commit --no-verify'." >&2
+  exit 1
+fi
